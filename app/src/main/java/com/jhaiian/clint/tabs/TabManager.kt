@@ -28,18 +28,21 @@ class TabManager {
         activeTab?.lastActiveAt = System.currentTimeMillis()
     }
 
-    fun add(tab: BrowserTab): Int {
+        fun add(tab: BrowserTab): Int {
         touchActive()
-        tabs.add(tab)
-        normalizeGroups(tab.id)
+        val safeTab = if (tab.isIncognito) tab.copy(isIncognito = false) else tab
+        tabs.add(safeTab)
+        normalizeGroups(safeTab.id)
         return activeIndex
     }
 
     fun addInBackground(tab: BrowserTab): Int {
-        tabs.add(tab)
+        val safeTab = if (tab.isIncognito) tab.copy(isIncognito = false) else tab
+        tabs.add(safeTab)
         normalizeGroups()
-        return tabs.indexOf(tab)
+        return tabs.indexOf(safeTab)
     }
+
 
     fun closeTab(index: Int) {
         if (index !in tabs.indices) return
